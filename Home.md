@@ -2,14 +2,14 @@
 TwitchNet is a general use library for all of the development tools offered to third party developers written for the C# .NET Framework. The emphasis of this library will be on the client side, with some support given to the server side. This includes complete functionality for the new **Helix** API, IRC, PubSub. The library will also include limited utility functions for more server sided features such as WebHooks, Extensions, and Drops. Priority will be given to the client sided features first, and then limited server sided functionality will be added at a later date. 
 
 ## Progress
-|Feature       | Status      | Notes                                           |
-| ------------ | ----------- | ----------------------------------------------- |
-| Helix API    | Implemented | All endpoints as of 2017/11/26 are implemented. |
-| Chat and IRC | Not Started | This will be the next feature I implement.      |
-| PubSub       | Not Started | This will be implemented after Chat and IRC.    |
-| WebHooks     | Not Started | TBA                                             |
-| Extensions   | Not Started | TBA                                             |
-| Drops        | Not Started | TBA                                             |
+|Feature     | Status      | Notes                                           |
+| ---------- | ----------- | ----------------------------------------------- |
+| Helix API  | Implemented | All endpoints as of 2017/11/26 are implemented. |
+| IRC        | Not Started | This will be the next feature I implement.      |
+| PubSub     | Not Started | This will be implemented after Chat and IRC.    |
+| WebHooks   | Not Started | TBA                                             |
+| Extensions | Not Started | TBA                                             |
+| Drops      | Not Started | TBA                                             |
 
 ## Language and Environment
 - Language: C#  
