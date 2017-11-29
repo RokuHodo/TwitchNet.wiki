@@ -12,7 +12,7 @@
 [API Request Settings](#api-request-settings)
 - [ApiRequestSettings](#apirequestsettings)
 
-[API Methods](#api-methods)
+[API Endoints and Methods](#api-endpoints-and-methods)
 - [Endpoint: /entitlements/uploads](#endpoint-entitlementsuploads)   
 - [Endpoint: /games](#endpoint-games)   
 - [Endpoint: /streams](#endpoint-streams)   
@@ -135,7 +135,7 @@ Each API method gives the option to provide ``ApiRequestSettings``, which allows
 | ``status_500_handling``     | ``StatusHandling`` | Determine how to handle the status code '500 - Intenral Server Error'.                                                                                                                                                                                                                                                                                              | ``Error`` |
 | ``status_503_handling``     | ``StatusHandling`` | Determine how to handle the status code '503 - Service Unavailable'.                                                                                                                                                                                                                                                                                                | ``Retry`` |
 
-# API Methods
+# API Endpoints and Methods
 ```cs
 using TwitchNet.Api;
 ```
