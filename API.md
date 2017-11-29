@@ -131,7 +131,12 @@ The Twitch Heix API endpoints are implemented into two different static classes,
 [App Access Token](https://dev.twitch.tv/docs/authentication#oauth-client-credentials-flow-app-access-tokens)
 
 #### Summary
-Creates a URL where you can upload a manifest file and notify users that they have an entitlement. Only accessible through ``TwitchApiBearer``.
+Creates a URL where you can upload a manifest file and notify users that they have an entitlement
+
+| Class               | Accessible |
+| ------------------- | ---------- |
+| ``TwitchApi``       | No         |
+| ``TwitchApiBearer`` | Yes        |
 
 #### Variants
 ```cs
