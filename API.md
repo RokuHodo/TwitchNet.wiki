@@ -1,4 +1,4 @@
-# Data Models
+# API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
 
 ### Twitch Data Models
@@ -49,7 +49,7 @@ A Milti-page response from the Twitch API also follows the same data model struc
 
 ### TwitchNet Data Models
 ```cs
-using TwitchNet.Models.Api
+using TwitchNet.Models.Api;
 ```
 
 Responses from the Twitch Heilix API are deserialized into data model classes that match the exact format as the response. Single-page and multi-page responses are deserialzed into the generic model classes ``ApiData<data_type>`` and ``ApiDataPage<data_type>``, respectively. The generic type, ``data_type``, is a data model class whose structure only mimics the data found within the ``data: [{}]`` JSON list.
@@ -60,10 +60,11 @@ Responses from the Twitch Heilix API are deserialized into data model classes th
 
 The deserialized Twitch Helix API response is stored in the ``result`` property of the various TwitchNet API [responses](#responses) described below.
 
-# Responses
+# API Responses
 ```cs
-using TwitchNet.Interfaces.Api
+using TwitchNet.Interfaces.Api;
 ```
+
 The HTTP rest requests and the Twitch Helix API responses are assembled into one of three interfaces: ``IApiResponse<data_type>``, ``IApiResponsePage<data_type>``, or ``IApiResponse<data_type>``. All three interfaces are derived from the base interface ``IApiResponse``, and inherit all of its properties. The details of each interface is described below.
 
 ### IApiResponse
@@ -95,11 +96,12 @@ IApiResponseValue<type>, and its respective class, do not directly interact with
 
 **Note:** ``result``'s type, ``type``, is an unrestricted generic type. 
 
-# Api Request Settings
+# API Request Settings
 ```cs
-using TwitchNet.Enums.Api
-using TwitchNet.Models.Api
+using TwitchNet.Enums.Api;
+using TwitchNet.Models.Api;
 ```
+
 Each API method gives the option to provide ``ApiRequestSettings``, which allows the user customize settings that change how a the request execution/response is handled. If no instance of ``ApiRequestSettings`` is provided, the library will operate based on their default values.
 
 ### ApiRequestSettings
@@ -113,3 +115,36 @@ Each API method gives the option to provide ``ApiRequestSettings``, which allows
 | ``status_500_retry_limit``  | ``short``          | How many times to retry making the request if status code '500 - Internal Server Error' is returned. When set to -1, the request will retry infinitely until the request(s) succeeds. If the limit is reached, any obtained data will be returned upon request cancellation. The value is clamped between a min and max value. **Min: -1, Max: 100**                | ``1``     |
 | ``status_500_handling``     | ``StatusHandling`` | Determine how to handle the status code '500 - Intenral Server Error'.                                                                                                                                                                                                                                                                                              | ``Error`` |
 | ``status_503_handling``     | ``StatusHandling`` | Determine how to handle the status code '503 - Service Unavailable'.                                                                                                                                                                                                                                                                                                | ``Retry`` |
+
+# API Methods
+```cs
+using TwitchNet.Api;
+```
+
+The Twitch Heix API endpoints are implemented into two different static classes, ``TwitchApi`` and ``TwitchApiBearer``. ``TwitchApiBearer`` contains methods for all published endpoints using a ``Bearer`` token with an optional ``Client ID``.  ``TwitchApi`` only contains methods for endpoints which require no authorization using only a ``Client ID``. Where either a ``Bearer`` token or ``Client ID`` can be provided, at leats one must be provided. Both classes offer both synchronous and asynchronous method variants to offer greater flexibility.
+
+## Endpoint: ``/entitlements/uploads``
+
+### CreateEntitlementGrantsUploadUrl
+
+#### Authorization
+[App Access Token](https://dev.twitch.tv/docs/authentication#oauth-client-credentials-flow-app-access-tokens)
+
+#### Summary
+Creates a URL where you can upload a manifest file and notify users that they have an entitlement. Only accessible through ``TwitchApiBearer``.
+
+#### Variants
+```cs
+CreateEntitlementGrantsUploadUrl(string, EntitlementQueryParameters, ApiRequestSettings);
+CreateEntitlementGrantsUploadUrlAsync(string, EntitlementQueryParameters, ApiRequestSettings);         
+CreateEntitlementGrantsUploadUrl(string, string, EntitlementQueryParameters, ApiRequestSettings);      
+CreateEntitlementGrantsUploadUrlAsync(string, string, EntitlementQueryParameters, ApiRequestSettings);
+```
+
+#### Parameters
+| Name                     | Type                           | Description                                                                                           | Required |
+| ------------------------ | ------------------------------ | ----------------------------------------------------------------------------------------------------- | -------- |
+| ``application_token``    | ``string``                     | The application access token used to determine whose description to update and authorize the request. | Yes      |
+| ``client_id``            | ``string``                     | The Client ID to identify the application making the request.                                         | No       |
+| ``query_parameters``     | ``EntitlementQueryParameters`` | A set of query parameters to customize the request.                                                   | Yes      |
+| ``api_request_settings`` | ``ApiRequestSettings``         | Settings to customize how the API request is handled.                                                 | No       |
