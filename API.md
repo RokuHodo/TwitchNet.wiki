@@ -121,11 +121,30 @@ Each API method gives the option to provide ``ApiRequestSettings``, which allows
 using TwitchNet.Api;
 ```
 
-The Twitch Heix API endpoints are implemented into two different static classes, ``TwitchApi`` and ``TwitchApiBearer``. ``TwitchApiBearer`` contains methods for all published endpoints using a ``Bearer`` token with an optional ``Client ID``.  ``TwitchApi`` only contains methods for endpoints which require no authorization using only a ``Client ID``. Where either a ``Bearer`` token or ``Client ID`` can be provided, at leats one must be provided. Both classes offer both synchronous and asynchronous method variants to offer greater flexibility.
+The Twitch Heix API endpoints are implemented into two different static classes, ``TwitchApi`` and ``TwitchApiBearer``. ``TwitchApiBearer`` contains methods for all published endpoints using a ``Bearer`` token with an optional ``Client ID``.  ``TwitchApi`` only contains methods for endpoints which require no authorization using only a ``Client ID``. Where either a ``Bearer`` token or ``Client ID`` can be provided, at least one must be provided. Both classes offer both synchronous and asynchronous method variants to offer greater flexibility.
+
+Each method can contain up to all of the following standard parameters:
+
+| Name                     | Type                           | Description                                                                                                                                                                                                    |
+| ------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ``bearer_token``         | ``string``                     | The Bearer token used to determine whose description to update and authorize the request.                                                                                                                      |
+| ``client_id``            | ``string``                     | The Client ID to identify the application making the request.                                                                                                                                                  |
+| ``query_parameters``     | ``<varies>``                   | A set of query parameters to customize the request. The type of the ``query_parameters`` varies from method to method. Details about each query parameter class will be described in their respective section. |
+| ``api_request_settings`` | ``ApiRequestSettings``         | Settings to customize how the API request is handled.                                                                                                                                                          |
+
+If a method contains more or unique parameters, they will be detailed in each method's respective section.
+
+The value of ``api_request_settings_default`` is ``null``.
 
 ## Endpoint: ``/entitlements/uploads``
 
-### CreateEntitlementGrantsUploadUrl
+### Query Parameters: EntitlementQueryParameters
+| Property        | Type                 | Description                                                                     |
+| --------------- | -------------------- | ------------------------------------------------------------------------------- |
+| ``manifest_id`` | ``string``           | Unique identifier of the manifest file to be uploaded. Must be 1-64 characters. |
+| ``type``        | ``EntitlementType?`` | Determines the entitlement being dropped.                                       |
+
+### Method: CreateEntitlementGrantsUploadUrl
 
 #### Authorization
 [App Access Token](https://dev.twitch.tv/docs/authentication#oauth-client-credentials-flow-app-access-tokens)
@@ -133,23 +152,93 @@ The Twitch Heix API endpoints are implemented into two different static classes,
 #### Summary
 Creates a URL where you can upload a manifest file and notify users that they have an entitlement
 
-| Class               | Accessible |
-| ------------------- | ---------- |
-| ``TwitchApi``       | No         |
-| ``TwitchApiBearer`` | Yes        |
-
 #### Variants
+- **TwitchApi**
 ```cs
-CreateEntitlementGrantsUploadUrl(string, EntitlementQueryParameters, ApiRequestSettings);
-CreateEntitlementGrantsUploadUrlAsync(string, EntitlementQueryParameters, ApiRequestSettings);         
-CreateEntitlementGrantsUploadUrl(string, string, EntitlementQueryParameters, ApiRequestSettings);      
-CreateEntitlementGrantsUploadUrlAsync(string, string, EntitlementQueryParameters, ApiRequestSettings);
+None
 ```
 
-#### Parameters
-| Name                     | Type                           | Description                                                                                           | Required |
-| ------------------------ | ------------------------------ | ----------------------------------------------------------------------------------------------------- | -------- |
-| ``application_token``    | ``string``                     | The application access token used to determine whose description to update and authorize the request. | Yes      |
-| ``client_id``            | ``string``                     | The Client ID to identify the application making the request.                                         | No       |
-| ``query_parameters``     | ``EntitlementQueryParameters`` | A set of query parameters to customize the request.                                                   | Yes      |
-| ``api_request_settings`` | ``ApiRequestSettings``         | Settings to customize how the API request is handled.                                                 | No       |
+- **TwitchApiBearer**
+```cs
+CreateEntitlementGrantsUploadUrl(string application_token, EntitlementQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default);
+CreateEntitlementGrantsUploadUrlAsync(string application_token, EntitlementQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default);
+CreateEntitlementGrantsUploadUrl(string application_token, string client_id, EntitlementQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default);
+CreateEntitlementGrantsUploadUrlAsync(string application_token, string client_id, EntitlementQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default);
+```
+
+## Endpoint: ``/games``
+
+### Query Parameters: GamesQueryParameters
+| Property  | Type             | Description                                                                                                                                                            |
+| --------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ``ids``   | ``List<string>`` | A list of game id's to get information about. Only the first 100 elements will be added.                                                                               |
+| ``names`` | ``List<string>`` | A list of game names to get information about. The game name must be an exact match and can not be used as a query search. Only the first 100 elements will be added. |
+
+### Method: GetGames
+
+#### Authorization
+```
+None
+```
+
+#### Summary
+Gets information about a list of games.
+
+#### Variants
+- **TwitchApi**
+```cs
+GetGames(string client_id, GamesQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetGamesAsync(string client_id, GamesQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetGames(string bearer_token, GamesQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetGamesAsync(string bearer_token, GamesQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetGames(string bearer_token, string client_id, GamesQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetGamesAsync(string bearer_token, string client_id, GamesQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+## Endpoint: ``/streams``
+
+### Query Parameters: StreamsQueryParameters
+
+| Property          | Type                | Description                                                                                                                                |
+| ----------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| ``community_ids`` | ``List<string>``    | A list of communities on Twitch. Only the first 100 elements will be added.                                                                |
+| ``game_ids``      | ``List<string>``    | A list of game ID's. Only the first 100 elements will be added.                                                                            |
+| ``language``      | ``StreamLanguage?`` | The language of the stream. This is the language selected at the home page, not the language found in the Twitch dashboard. Bitfield enum. |
+| ``type``          | ``StreamType?``     | The stream type. Bitfield enum.                                                                                                            |
+| ``user_ids``      | ``List<string>``    | A list of user ID's. Only the first 100 elements will be added.                                                                            |
+| ``user_logins``   | ``List<string>``    | A list of user login names. Only the first 100 elements will be added.                                                                     |
+
+### Method: GetStreamsPage
+
+#### Authorization
+```
+None
+```
+
+#### Summary
+Gets a single page of streams.
+
+#### Variants
+- **TwitchApi**
+```cs
+GetStreamsPage(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPageAsync(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPage(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPageAsync(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetStreamsPage(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPageAsync(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPage(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPageAsync(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPage(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPageAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPage(string bearer_token,string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsPageAsync(string bearer_token,string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
