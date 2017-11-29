@@ -50,7 +50,7 @@ A Milti-page response from the Twitch API also follows the same data model struc
 ### TwitchNet
 Responses from the Twitch Heilix API are deserialized into data model classes that match the exact format as the response. Single-page and multi-page responses are deserialzed into the generic model classes ``ApiData<data_type>`` and ``ApiDataPage<data_type>``, respectively. The generic type, ``data_type``, is a data model class whose structure only mimics the data found within the ``data: [{}]`` JSON list.
 
-> Note: ``data_type`` is restricted to a reference type. 
+**Note:** ``data_type`` is restricted to a reference type. 
 
 ``ApiData<data_type>`` and  ``ApiDataPage<data_type>`` automatically create a JSON property called, ``data``, which is a list of type ``data_type``. Also, ``ApiDataPage<data_type>`` automatically creates a JSON property called ``pagination``, which is a data model class  that contains all relevant properties found within the ``pagination`` JSON object of the Twitch API response. As a result, for both single-page and multi-page responses only the ``data_type`` model needs to be provided.
 
@@ -86,5 +86,5 @@ The HTTP rest requests and the Twitch Helix API responses are assembled into one
 
 IApiResponseValue<type>, and its respective class, do not directly interact with the Twitch Helix API and are not involved in any part of the request process. ``IApiResponseValue<type>`` is a custom TwitchNet API response that is assembled from from an existing ``IApiResponse<data_type>`` or ``IApiResponsePage<data_type>`` compliant response. This is done where a custom ``result`` value is needed.
 
-> Note: ``result``'s type, ``type``, is an unrestricted generic type. 
+**Note:** ``result``'s type, ``type``, is an unrestricted generic type. 
 
