@@ -1,7 +1,7 @@
 # Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
 
-### Twitch
+### Twitch Data Models
 The Helix API data model structure simplifies all responses into a single layer, contained within a ``data: [{}]`` JSON list. Within the JSON list lies the relevant data returned by Twitch for each request. Although the data returned is always formatted as a list, it is possible that only a single JSON object can be found within the list. Here is an example of a single-page response:
 
 ```cs
@@ -47,7 +47,11 @@ A Milti-page response from the Twitch API also follows the same data model struc
 }
 ```
 
-### TwitchNet
+### TwitchNet Data Models
+```cs
+using TwitchNet.Models.Api
+```
+
 Responses from the Twitch Heilix API are deserialized into data model classes that match the exact format as the response. Single-page and multi-page responses are deserialzed into the generic model classes ``ApiData<data_type>`` and ``ApiDataPage<data_type>``, respectively. The generic type, ``data_type``, is a data model class whose structure only mimics the data found within the ``data: [{}]`` JSON list.
 
 **Note:** ``data_type`` is restricted to a reference type. 
@@ -57,6 +61,9 @@ Responses from the Twitch Heilix API are deserialized into data model classes th
 The deserialized Twitch Helix API response is stored in the ``result`` property of the various TwitchNet API [responses](#responses) described below.
 
 # Responses
+```cs
+using TwitchNet.Interfaces.Api
+```
 The HTTP rest requests and the Twitch Helix API responses are assembled into one of three interfaces: ``IApiResponse<data_type>``, ``IApiResponsePage<data_type>``, or ``IApiResponse<data_type>``. All three interfaces are derived from the base interface ``IApiResponse``, and inherit all of its properties. The details of each interface is described below.
 
 ### IApiResponse
@@ -87,4 +94,25 @@ The HTTP rest requests and the Twitch Helix API responses are assembled into one
 IApiResponseValue<type>, and its respective class, do not directly interact with the Twitch Helix API and are not involved in any part of the request process. ``IApiResponseValue<type>`` is a custom TwitchNet API response that is assembled from from an existing ``IApiResponse<data_type>`` or ``IApiResponsePage<data_type>`` compliant response. This is done where a custom ``result`` value is needed.
 
 **Note:** ``result``'s type, ``type``, is an unrestricted generic type. 
+
+# Api Request Settings
+```cs
+using TwitchNet.Enums.Api
+using TwitchNet.Models.Api
+```
+Each API method gives the option to provide ``ApiRequestSettings``, which allows the user customize settings that change how a the request execution/response is handled. If no instance of ``ApiRequestSettings`` is provided, the library will operate based on their default values.
+
+### ApiRequestSettings
+| Property                    | Type               | Description                                                                                                                                                                                                                                                                                                                                                         | Default Value            |
+| --------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| ``input_hanlding``          | ``InputHandling``  | Determine whether or not to check and verify inputs by the user upon request execution.                                                                                                                                                                                                                                                                             | ``InputHandling.Error``  |
+| ``internal_error_handling`` | ``ErrorHandling``  | Determine how to handle any exceptions that are encountered internally witin the library.                                                                                                                                                                                                                                                                           | ``ErrorHandling.Error``  |
+| ``status_default_handling`` | ``StatusHandling`` | Determine how to handle a status code error that does not already have specific handling settings.                                                                                                                                                                                                                                                                  | ``StatusHandling.Error`` |
+| ``status_429_retry_limit``  | ``short``          | How many times to wait and retry making the request if status code '429 - Too Many Requests' is returned. When set to -1, the request will retry infinitely until the request(s) succeeds/cpmpletes. If the limit is reached, any obtained data will be returned upon request cancellation. The value is clamped between a min and max value. **Min: -1, Max: 100** | ``-1``                   |
+| ``status_429_handling``     | ``StatusHandling`` | Determine how to handle the status code '429 - Too Many Requests'.                                                                                                                                                                                                                                                                                                  | ``StatusHandling.Retry`` |
+| ``status_500_retry_limit``  | ``short``          | How many times to retry making the request if status code '500 - Internal Server Error' is returned. When set to -1, the request will retry infinitely until the request(s) succeeds. If the limit is reached, any obtained data will be returned upon request cancellation. The value is clamped between a min and max value. **Min: -1, Max: 100**                | ``1``                    |
+| ``status_500_handling``     | ``StatusHandling`` | Determine how to handle the status code '500 - Intenral Server Error'.                                                                                                                                                                                                                                                                                              | ``StatusHandling.Error`` |
+| ``status_503_handling``     | ``StatusHandling`` | Determine how to handle the status code '503 - Service Unavailable'.                                                                                                                                                                                                                                                                                                | ``StatusHandling.Retry`` |
+
+
 
