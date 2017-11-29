@@ -1,0 +1,90 @@
+# Data Models
+The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
+
+### Twitch
+The Helix API data model structure simplifies all responses into a single layer, contained within a ``data: [{}]`` JSON list. Within the JSON list lies the relevant data returned by Twitch for each request. Although the data returned is always formatted as a list, it is possible that only a single JSON object can be found within the list. Here is an example of a single-page response:
+
+```cs
+{
+  "data": 
+  [
+    {
+      "id": "45947671",
+      "login": "rokuhodo_",
+      "display_name": "RokuHodo_",
+      "type": "",
+      "broadcaster_type": "",
+      "description": "test with just Bearer",
+      "profile_image_url": "https://static-cdn.jtvnw.net/jtv_user_pictures/cd671d625b108a75-profile_image-300x300.jpeg",
+      "offline_image_url": "https://static-cdn.jtvnw.net/jtv_user_pictures/8ea4967da99d3ffd-channel_offline_image-1920x1080.jpeg",
+      "view_count": 5028
+    }
+  ]
+}
+```
+
+A Milti-page response from the Twitch API also follows the same data model structure as single-page response. The only difference is that there is a ``pagination`` JSON object appended after the ``data`` list. Here is an example of the multi-page response:
+
+```cs
+{
+  "data": 
+  [
+    {
+      "from_id": "58352762",
+      "to_id": "45947671",
+      "followed_at": "2017-10-08T23:14:52-04:00"
+    },
+    {
+      "from_id": "150874090",
+      "to_id": "45947671",
+      "followed_at": "2017-09-29T22:46:00-04:00"
+    }
+  ],
+  "pagination": 
+  {
+    "cursor": "eyJiIjpudWxsLCJhIjoiMTUwNjczOTU2MDMwMDM0NjAwMCJ9"
+  }
+}
+```
+
+### TwitchNet
+Responses from the Twitch Heilix API are deserialized into data model classes that match the exact format as the response. Single-page and multi-page responses are deserialzed into the generic model classes ``ApiData<data_type>`` and ``ApiDataPage<data_type>``, respectively. The generic type, ``data_type``, is a data model class whose structure only mimics the data found within the ``data: [{}]`` JSON list.
+
+> Note: ``data_type`` is restricted to a reference type. 
+
+``ApiData<data_type>`` and  ``ApiDataPage<data_type>`` automatically create a JSON property called, ``data``, which is a list of type ``data_type``. Also, ``ApiDataPage<data_type>`` automatically creates a JSON property called ``pagination``, which is a data model class  that contains all relevant properties found within the ``pagination`` JSON object of the Twitch API response. As a result, for both single-page and multi-page responses only the ``data_type`` model needs to be provided.
+
+The deserialized Twitch Helix API response is stored in the ``result`` property of the various TwitchNet API [responses](#responses) described below.
+
+# Responses
+The HTTP rest requests and the Twitch Helix API responses are assembled into one of three interfaces: ``IApiResponse<data_type>``, ``IApiResponsePage<data_type>``, or ``IApiResponse<data_type>``. All three interfaces are derived from the base interface ``IApiResponse``, and inherit all of its properties. The details of each interface is described below.
+
+### IApiResponse
+| Property               | Type                           | Description                                                                                                         |
+| ---------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| ``status_error``       | ``string``                     | The error message, if any, returned with the response.                                                              |
+| ``status_description`` | ``string``                     | The description of the status code.                                                                                 |
+| ``status_code``        | ``HttpStatusCode``             | The HTTP status code of the response.                                                                               |
+| ``headers``            | ``Dictionary<string, string>`` | The response headers from the request.                                                                              |
+| ``rate_limit``         | ``RateLimit``                  | The request limit, remaining requests, and when the [rate limit](https://dev.twitch.tv/docs/api#rate-limit) resets. |
+
+### IApiResponse<data_type>
+
+| Property   | Type                   | Description                                           |
+| ---------- | ---------------------- | ----------------------------------------------------- |
+| ``result`` | ``ApiData<data_type>`` | Contains the deserialized result from the Twitch API. |
+
+### IApiResponsePage<data_type>
+| Property   | Type                       | Description                                           |
+| ---------- | -------------------------- | ----------------------------------------------------- |
+| ``result`` | ``ApiDataPage<data_type>`` | Contains the deserialized result from the Twitch API. |
+
+### IApiResponseValue<type>
+| Property   | Type     | Description                                           |
+| ---------- | -------- | ----------------------------------------------------- |
+| ``result`` | ``type`` | Contains the deserialized result from the Twitch API. |
+
+This interface, and its respective class, do not directly interact with the Twitch Helix API and are not involved in any part of the request process. ``IApiResponseValue<type>`` is a custom TwitchNet API response that is assembled from from an existing ``IApiResponse<data_type>`` or ``IApiResponsePage<data_type>`` compliant response. This is done where a custom ``result`` value is needed.
+
+> Note: ``result``'s type, ``type``, is a generic type is unrestricted. 
+
