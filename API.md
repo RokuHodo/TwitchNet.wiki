@@ -1,3 +1,22 @@
+# Table of Contents
+[API Data Models](#api-data-models)
+- [Twitch Data Models](#twitch-data-models)
+- [TwitchNet Data Models](#twitchnet-data-models)
+
+[API Responses](#api-responses)
+- [IApiResponse](#iapiresponse)
+- [IApiResponse<data_type>](#iapiresponsedata_type)
+- [IApiResponsePage<data_type>](#iapiresponsepagedata_type)
+- [IApiResponseValue\<type>](#iapiresponsevaluetype-1)
+
+[API Request Settings](#api-request-settings)
+- [ApiRequestSettings](#apirequestsettings)
+
+[API Methods](#api-methods)
+- [Endpoint: /entitlements/uploads](#endpoint-entitlementsuploads)   
+- [Endpoint: /games](#endpoint-games)   
+- [Endpoint: /streams](#endpoint-streams)   
+
 # API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
 
@@ -87,12 +106,12 @@ The HTTP rest requests and the Twitch Helix API responses are assembled into one
 | ---------- | -------------------------- | ----------------------------------------------------- |
 | ``result`` | ``ApiDataPage<data_type>`` | Contains the deserialized result from the Twitch API. |
 
-### IApiResponseValue<type>
+### IApiResponseValue\<type>
 | Property   | Type     | Description                                           |
 | ---------- | -------- | ----------------------------------------------------- |
 | ``result`` | ``type`` | Contains the deserialized result from the Twitch API. |
 
-IApiResponseValue<type>, and its respective class, do not directly interact with the Twitch Helix API and are not involved in any part of the request process. ``IApiResponseValue<type>`` is a custom TwitchNet API response that is assembled from from an existing ``IApiResponse<data_type>`` or ``IApiResponsePage<data_type>`` compliant response. This is done where a custom ``result`` value is needed.
+``IApiResponseValue<type>``, and its respective class, do not directly interact with the Twitch Helix API and are not involved in any part of the request process. ``IApiResponseValue<type>`` is a custom TwitchNet API response that is assembled from from an existing ``IApiResponse<data_type>`` or ``IApiResponsePage<data_type>`` compliant response. This is done where a custom ``result`` value is needed.
 
 **Note:** ``result``'s type, ``type``, is an unrestricted generic type. 
 
@@ -138,6 +157,9 @@ The value of ``api_request_settings_default`` is ``null``.
 
 ## Endpoint: ``/entitlements/uploads``
 
+- [Query Parameters: EntitlementQueryParameters](#query-parameters-entitlementqueryparameters)
+- [Method: CreateEntitlementGrantsUploadUrl](#method-createentitlementgrantsuploadurl)
+
 ### Query Parameters: EntitlementQueryParameters
 | Property        | Type                 | Description                                                                     |
 | --------------- | -------------------- | ------------------------------------------------------------------------------- |
@@ -167,6 +189,9 @@ CreateEntitlementGrantsUploadUrlAsync(string application_token, string client_id
 ```
 
 ## Endpoint: ``/games``
+
+- [Query Parameters: GamesQueryParameters](#query-parameters-gamesqueryparameters)
+- [Method: GetGames](#method-getgames)
 
 ### Query Parameters: GamesQueryParameters
 | Property  | Type             | Description                                                                                                                                                            |
@@ -200,6 +225,10 @@ GetGamesAsync(string bearer_token, string client_id, GamesQueryParameters query_
 ```
 
 ## Endpoint: ``/streams``
+
+- [Query Parameters: StreamsQueryParameters](#query-parameters-streamsqueryparameters)
+- [Method: GetStreamsPage](#method-getstreamspage)
+- [Method: GetStreams](#method-getstreams)
 
 ### Query Parameters: StreamsQueryParameters
 
@@ -241,4 +270,35 @@ GetStreamsPage(string bearer_token, string client_id, ApiRequestSettings api_req
 GetStreamsPageAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetStreamsPage(string bearer_token,string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetStreamsPageAsync(string bearer_token,string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetStreams
+
+#### Authorization
+```
+None
+```
+
+#### Summary
+Gets a complete list of streams.
+
+#### Variants
+- **TwitchApi**
+```cs
+GetStreams(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsAsync(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreams(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsAsync(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetStreams(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsAsync(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreams(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsAsync(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreams(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreams(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsAsync(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
