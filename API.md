@@ -84,7 +84,7 @@ The HTTP rest requests and the Twitch Helix API responses are assembled into one
 | ---------- | -------- | ----------------------------------------------------- |
 | ``result`` | ``type`` | Contains the deserialized result from the Twitch API. |
 
-This interface, and its respective class, do not directly interact with the Twitch Helix API and are not involved in any part of the request process. ``IApiResponseValue<type>`` is a custom TwitchNet API response that is assembled from from an existing ``IApiResponse<data_type>`` or ``IApiResponsePage<data_type>`` compliant response. This is done where a custom ``result`` value is needed.
+IApiResponseValue<type>, and its respective class, do not directly interact with the Twitch Helix API and are not involved in any part of the request process. ``IApiResponseValue<type>`` is a custom TwitchNet API response that is assembled from from an existing ``IApiResponse<data_type>`` or ``IApiResponsePage<data_type>`` compliant response. This is done where a custom ``result`` value is needed.
 
-> Note: ``result``'s type, ``type``, is a generic type is unrestricted. 
+> Note: ``result``'s type, ``type``, is an unrestricted generic type. 
 
