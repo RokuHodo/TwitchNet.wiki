@@ -16,6 +16,7 @@
 - [Endpoint: /entitlements/uploads](#endpoint-entitlementsuploads)   
 - [Endpoint: /games](#endpoint-games)   
 - [Endpoint: /streams](#endpoint-streams)   
+- [Endpoint: /streams/metadata](#endpoint-streamsmetadata)
 
 # API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
@@ -142,11 +143,12 @@ using TwitchNet.Api;
 
 The Twitch Heix API endpoints are implemented into two different static classes, ``TwitchApi`` and ``TwitchApiBearer``. ``TwitchApiBearer`` contains methods for all published endpoints using a ``Bearer`` token with an optional ``Client ID``.  ``TwitchApi`` only contains methods for endpoints which require no authorization using only a ``Client ID``. Where either a ``Bearer`` token or ``Client ID`` can be provided, at least one must be provided. Both classes offer both synchronous and asynchronous method variants to offer greater flexibility.
 
+#### Common Parameters
 Each method can contain up to all of the following standard parameters:
 
 | Name                     | Type                           | Description                                                                                                                                                                                                    |
 | ------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ``bearer_token``         | ``string``                     | The Bearer token used to determine whose description to update and authorize the request.                                                                                                                      |
+| ``bearer_token``         | ``string``                     | The Bearer token used to authorize the request.                                                                                                                                                                |
 | ``client_id``            | ``string``                     | The Client ID to identify the application making the request.                                                                                                                                                  |
 | ``query_parameters``     | ``<varies>``                   | A set of query parameters to customize the request. The type of the ``query_parameters`` varies from method to method. Details about each query parameter class will be described in their respective section. |
 | ``api_request_settings`` | ``ApiRequestSettings``         | Settings to customize how the API request is handled.                                                                                                                                                          |
@@ -314,6 +316,11 @@ None
 #### Summary
 Checks to see if a user is streaming.
 
+#### Unique Parameters
+| Parameter   | Type       | Description                         |
+| ----------- | ---------- | ----------------------------------- |
+| ``user_id`` | ``string`` | The user to check if they are live. |
+
 #### Variants
 - **TwitchApi**
 ```cs
@@ -327,4 +334,75 @@ IsLive(string bearer_token, string user_id, ApiRequestSettings api_request_setti
 IsLiveAsync(string bearer_token, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 IsLive(string bearer_token, string client_id, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 IsLiveAsync(string bearer_token, string client_id, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+## Endpoint: ``/streams/metadata``
+
+- [Query Parameters: StreamsQueryParameters](#query-parameters-streamsqueryparameters-1)
+- [Method: GetStreamsMetadataPage](#method-getstreamsmetadatapage)
+- [Method: GetStreamsMetadata](#method-getstreamsmetadata)
+
+### Query Parameters: StreamsQueryParameters
+The query parameters for the ``/streams/metadata`` endpoint is the same as the [``/streams``](#endpoint-streams) endpoint.
+
+### Method: GetStreamsMetadataPage
+
+#### Authorization
+```
+None
+```
+
+#### Summary
+Gets a single page of metadata about streams playing either Overwatch or Hearthstone.
+
+#### Variants
+- **TwitchApi**
+```cs
+GetStreamsMetadataPage(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPageAsync(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPage(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPageAsync(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetStreamsMetadataPage(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPageAsync(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPage(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPageAsync(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPage(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPageAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPage(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataPageAsync(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetStreamsMetadata
+
+#### Authorization
+```
+None
+```
+
+#### Summary
+Gets a complete list of metadata about streams playing either Overwatch or Hearthstone.
+
+#### Variants
+- **TwitchApi**
+```cs
+GetStreamsMetadata(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataAsync(string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadata(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataAsync(string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetStreamsMetadata(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataAsync(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadata(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataAsync(string bearer_token, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadata(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadata(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetStreamsMetadataAsync(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
