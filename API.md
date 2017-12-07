@@ -17,6 +17,7 @@
 - [Endpoint: /games](#endpoint-games)   
 - [Endpoint: /streams](#endpoint-streams)   
 - [Endpoint: /streams/metadata](#endpoint-streamsmetadata)
+- [Endpoint: /users](#endpoint-users)
 
 # API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
@@ -158,6 +159,9 @@ If a method contains more or unique parameters, they will be detailed in each me
 The value of ``api_request_settings_default`` is ``null``.
 
 ## Endpoint: ``/entitlements/uploads``
+```cs
+using TwitchNet.Models.Api.Entitlements;
+```
 
 - [Query Parameters: EntitlementQueryParameters](#query-parameters-entitlementqueryparameters)
 - [Method: CreateEntitlementGrantsUploadUrl](#method-createentitlementgrantsuploadurl)
@@ -171,7 +175,7 @@ The value of ``api_request_settings_default`` is ``null``.
 ### Method: CreateEntitlementGrantsUploadUrl
 
 #### Authorization
-[App Access Token](https://dev.twitch.tv/docs/authentication#oauth-client-credentials-flow-app-access-tokens)
+- Required: [App Access Token](https://dev.twitch.tv/docs/authentication#oauth-client-credentials-flow-app-access-tokens)
 
 #### Summary
 Creates a URL where you can upload a manifest file and notify users that they have an entitlement
@@ -191,6 +195,9 @@ CreateEntitlementGrantsUploadUrlAsync(string application_token, string client_id
 ```
 
 ## Endpoint: ``/games``
+```cs
+using TwitchNet.Models.Api.Games;
+```
 
 - [Query Parameters: GamesQueryParameters](#query-parameters-gamesqueryparameters)
 - [Method: GetGames](#method-getgames)
@@ -204,9 +211,7 @@ CreateEntitlementGrantsUploadUrlAsync(string application_token, string client_id
 ### Method: GetGames
 
 #### Authorization
-```
 None
-```
 
 #### Summary
 Gets information about a list of games.
@@ -227,6 +232,9 @@ GetGamesAsync(string bearer_token, string client_id, GamesQueryParameters query_
 ```
 
 ## Endpoint: ``/streams``
+```cs
+using TwitchNet.Models.Api.Streams;
+```
 
 - [Query Parameters: StreamsQueryParameters](#query-parameters-streamsqueryparameters)
 - [Method: GetStreamsPage](#method-getstreamspage)
@@ -247,9 +255,7 @@ GetGamesAsync(string bearer_token, string client_id, GamesQueryParameters query_
 ### Method: GetStreamsPage
 
 #### Authorization
-```
 None
-```
 
 #### Summary
 Gets a single page of streams.
@@ -278,9 +284,7 @@ GetStreamsPageAsync(string bearer_token,string client_id, StreamsQueryParameters
 ### Method: GetStreams
 
 #### Authorization
-```
 None
-```
 
 #### Summary
 Gets a complete list of streams.
@@ -309,9 +313,7 @@ GetStreamsAsync(string bearer_token, string client_id, StreamsQueryParameters qu
 ### Method: IsLive
 
 #### Authorization
-```
 None
-```
 
 #### Summary
 Checks to see if a user is streaming.
@@ -337,6 +339,9 @@ IsLiveAsync(string bearer_token, string client_id, string user_id, ApiRequestSet
 ```
 
 ## Endpoint: ``/streams/metadata``
+```cs
+using TwitchNet.Models.Api.Streams;
+```
 
 - [Query Parameters: StreamsQueryParameters](#query-parameters-streamsqueryparameters-1)
 - [Method: GetStreamsMetadataPage](#method-getstreamsmetadatapage)
@@ -348,9 +353,7 @@ The query parameters for the ``/streams/metadata`` endpoint is the same as the [
 ### Method: GetStreamsMetadataPage
 
 #### Authorization
-```
 None
-```
 
 #### Summary
 Gets a single page of metadata about streams playing either Overwatch or Hearthstone.
@@ -379,9 +382,7 @@ GetStreamsMetadataPageAsync(string bearer_token, string client_id, StreamsQueryP
 ### Method: GetStreamsMetadata
 
 #### Authorization
-```
 None
-```
 
 #### Summary
 Gets a complete list of metadata about streams playing either Overwatch or Hearthstone.
@@ -405,4 +406,90 @@ GetStreamsMetadata(string bearer_token, string client_id, ApiRequestSettings api
 GetStreamsMetadataAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetStreamsMetadata(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetStreamsMetadataAsync(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+## Endpoint: ``/users``
+```cs
+using TwitchNet.Models.Api.Users;
+```
+
+- [Query Parameters: UsersQueryParameters](#query-parameters-usersqueryparameters)
+- [Method: GetUser](#method-getuser)
+- [Method: GetUsers](#method-getusers)
+- [Method: SetUserDescription](#method-setuserdescription)
+
+### Query Parameters: UsersQueryParameters
+| Property   | Type             | Description                                                                                     |
+| ---------- | -----------------| ----------------------------------------------------------------------------------------------- |
+| ``ids``    | ``List<string>`` | A list of user id's names to get information about. Only the first 100 elements will be added.  |
+| ``logins`` | ``List<string>`` | A list of user login names to get information about. Only the first 100 elements will be added. |
+
+
+### Method: GetUser
+
+#### Authorization
+- Required: Bearer token
+- Optional Scope: ```user:read:email```
+
+#### Summary
+Gets the information of the user looked up by the provided Bearer token.
+
+#### Variants
+- **TwitchApi**
+```cs
+None
+```
+
+- **TwitchApiBearer**
+```cs
+GetUser(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserAsync(string bearer_token, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUser(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetUsers
+
+#### Authorization
+- Optional Scope: ```user:read:email```
+
+#### Summary
+Gets the information of one or more users by their id or login.
+
+#### Variants
+- **TwitchApi**
+```cs
+GetUsers(string client_id, UsersQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUsersAsync(string client_id, UsersQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetUsers(string bearer_token, UsersQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUsersAsync(string bearer_token, UsersQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUsers(string bearer_token, string client_id, UsersQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUsersAsync(string bearer_token, string client_id, UsersQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: SetUserDescription
+
+#### Authorization
+- Required: Bearer token
+- Required Scope: ```user:edit```
+
+#### Summary
+Sets the description of a user specified by the Bearer token provided.
+
+#### Variants
+- **TwitchApi**
+```cs
+None
+```
+
+- **TwitchApiBearer**
+```cs
+SetUserDescription(string bearer_token, string description, ApiRequestSettings api_request_settings = api_request_settings_default)
+SetUserDescriptionAsync(string bearer_token, string description, ApiRequestSettings api_request_settings = api_request_settings_default)
+SetUserDescription(string bearer_token, string client_id, string description, ApiRequestSettings api_request_settings = api_request_settings_default)
+SetUserDescriptionAsync(string bearer_token, string client_id, string description, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
