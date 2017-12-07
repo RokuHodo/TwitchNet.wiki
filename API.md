@@ -229,6 +229,7 @@ GetGamesAsync(string bearer_token, string client_id, GamesQueryParameters query_
 - [Query Parameters: StreamsQueryParameters](#query-parameters-streamsqueryparameters)
 - [Method: GetStreamsPage](#method-getstreamspage)
 - [Method: GetStreams](#method-getstreams)
+- [Method: IsLive](#method-islive)
 
 ### Query Parameters: StreamsQueryParameters
 
@@ -301,4 +302,29 @@ GetStreams(string bearer_token, string client_id, ApiRequestSettings api_request
 GetStreamsAsync(string bearer_token, string client_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetStreams(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetStreamsAsync(string bearer_token, string client_id, StreamsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: IsLive
+
+#### Authorization
+```
+None
+```
+
+#### Summary
+Checks to see if a user is streaming.
+
+#### Variants
+- **TwitchApi**
+```cs
+IsLive(string client_id, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsLiveAsync(string client_id, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+IsLive(string bearer_token, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsLiveAsync(string bearer_token, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsLive(string bearer_token, string client_id, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsLiveAsync(string bearer_token, string client_id, string user_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
