@@ -480,6 +480,11 @@ GetUsersAsync(string bearer_token, string client_id, UsersQueryParameters query_
 #### Summary
 Sets the description of a user specified by the Bearer token provided.
 
+#### Unique Parameters
+| Parameter       | Type       | Description                 |
+| --------------- | ---------- | --------------------------- |
+| ``description`` | ``string`` | The new description to set. |
+
 #### Variants
 - **TwitchApi**
 ```cs
