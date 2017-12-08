@@ -18,6 +18,7 @@
 - [Endpoint: /streams](#endpoint-streams)   
 - [Endpoint: /streams/metadata](#endpoint-streamsmetadata)
 - [Endpoint: /users](#endpoint-users)
+- [Endpoint: /users/follows](#endpoint-usersfollows)
 
 # API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
@@ -245,6 +246,8 @@ using TwitchNet.Models.Api.Streams;
 
 | Property          | Type                | Description                                                                                                                                |
 | ----------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| ``first``         | ``string``          | Maximum number of objects to return. The value is clamped between a min and max value. **Min: 1, Max: 1100, Default: 20.**                 |
+| ``after``         | ``string``          | The cursor that tells the server where to start fetching the next set of results, in a multi-page response.                                |
 | ``community_ids`` | ``List<string>``    | A list of communities on Twitch. Only the first 100 elements will be added.                                                                |
 | ``game_ids``      | ``List<string>``    | A list of game ID's. Only the first 100 elements will be added.                                                                            |
 | ``language``      | ``StreamLanguage?`` | The language of the stream. This is the language selected at the home page, not the language found in the Twitch dashboard. Bitfield enum. |
@@ -497,4 +500,50 @@ SetUserDescription(string bearer_token, string description, ApiRequestSettings a
 SetUserDescriptionAsync(string bearer_token, string description, ApiRequestSettings api_request_settings = api_request_settings_default)
 SetUserDescription(string bearer_token, string client_id, string description, ApiRequestSettings api_request_settings = api_request_settings_default)
 SetUserDescriptionAsync(string bearer_token, string client_id, string description, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+## Endpoint: ``/users/follows``
+```cs
+using TwitchNet.Models.Api.Users;
+```
+
+- [Query Parameters: FollowsQueryParameters](#query-parameters-followsqueryparameters)
+- [Method: GetUserRelationship](#method-getuserrelationship)
+
+### Query Parameters: FollowsQueryParameters
+| Property    | Type       | Description                                                                                                                |
+| ----------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| ``first``   | ``string`` | Maximum number of objects to return. The value is clamped between a min and max value. **Min: 1, Max: 1100, Default: 20.** |
+| ``after``   | ``string`` | The cursor that tells the server where to start fetching the next set of results, in a multi-page response.                |
+| ``before``  | ``string`` | The cursor that tells the server where to start fetching the next set of results, in a multi-page response.                |
+| ``from_id`` | ``string`` | A user's id. The request returns information about users who are being followed by the this user.                          |
+| ``to_id``   | ``string`` | A user's id. The request returns information about users who are following this user.                                      |
+
+### Method: GetUserRelationship
+
+#### Authorization
+None
+
+#### Summary
+ Gets the relationship between two users.
+
+#### Unique Parameters
+| Parameter   | Type       | Description               |
+| ----------- | ---------- | ------------------------- |
+| ``from_id`` | ``string`` | The user to compare from. |
+| ``to_id``   | ``string`` | The user to compare to.   |
+
+#### Variants
+- **TwitchApi**
+```cs
+GetUserRelationship(string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserRelationshipAsync(string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetUserRelationship(string bearer_token, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserRelationshipAsync(string bearer_token, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserRelationship(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserRelationshipAsync(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
