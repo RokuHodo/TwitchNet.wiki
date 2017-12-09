@@ -510,6 +510,10 @@ using TwitchNet.Models.Api.Users;
 - [Query Parameters: FollowsQueryParameters](#query-parameters-followsqueryparameters)
 - [Method: GetUserRelationship](#method-getuserrelationship)
 - [Method: IsUserFollowing](#method-isuserfollowing)
+- [Method: GetUserFollowingPage](#method-getuserfollowingpage)
+- [Method: GetUserFollowing](#method-getuserfollowing)
+- [Method: GetUserFollowersPage](#method-getuserfollowerspage)
+- [Method: GetUserFollowers](#method-getuserfollowers)
 
 ### Query Parameters: FollowsQueryParameters
 | Property    | Type       | Description                                                                                                                |
@@ -576,4 +580,128 @@ IsUserFollowing(string bearer_token, string from_id, string to_id, ApiRequestSet
 IsUserFollowingAsync(string bearer_token, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 IsUserFollowing(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 IsUserFollowingAsync(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetUserFollowingPage
+
+#### Authorization
+None
+
+#### Summary
+Gets a single page of a user's following list.
+
+#### Unique Parameters
+| Parameter   | Type       | Description                              |
+| ----------- | ---------- | ---------------------------------------- |
+| ``from_id`` | ``string`` | The user to get the following list from. |
+
+#### Variants
+- **TwitchApi**
+```cs
+GetUserFollowingPage(string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPageAsync(string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPage(string client_id, string from_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPageAsync(string client_id, string from_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetUserFollowingPage(string bearer_token, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPageAsync(string bearer_token, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPage(string bearer_token, string from_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPageAsync(string bearer_token, string from_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPage(string bearer_token, string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPageAsync(string bearer_token, string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPage(string bearer_token, string client_id, string from_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingPageAsync(string bearer_token, string client_id, string from_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetUserFollowing
+
+#### Authorization
+None
+
+#### Summary
+Gets a user's following list.
+
+#### Unique Parameters
+| Parameter   | Type       | Description                              |
+| ----------- | ---------- | ---------------------------------------- |
+| ``from_id`` | ``string`` | The user to get the following list from. |
+
+#### Variants
+- **TwitchApi**
+```cs
+GetUserFollowing(string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingAsync(string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetUserFollowing(string bearer_token, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingAsync(string bearer_token, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowing(string bearer_token, string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowingAsync(string bearer_token, string client_id, string from_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetUserFollowersPage
+
+#### Authorization
+None
+
+#### Summary
+Gets a single paged of a user's followers list.
+
+#### Unique Parameters
+| Parameter | Type       | Description                        |
+| --------- | ---------- | ---------------------------------- |
+| ``to_id`` | ``string`` | The user to get the followers for. |
+
+#### Variants
+- **TwitchApi**
+```cs
+GetUserFollowersPage(string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPageAsync(string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPage(string client_id, string to_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPageAsync(string client_id, string to_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetUserFollowersPage(string bearer_token, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPageAsync(string bearer_token, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPage(string bearer_token, string to_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPageAsync(string bearer_token, string to_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPage(string bearer_token, string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPageAsync(string bearer_token, string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPage(string bearer_token, string client_id, string to_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersPageAsync(string bearer_token, string client_id, string to_id, FollowsQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetUserFollowers
+
+#### Authorization
+None
+
+#### Summary
+Gets a user's followers list.
+
+#### Unique Parameters
+| Parameter | Type       | Description                        |
+| --------- | ---------- | ---------------------------------- |
+| ``to_id`` | ``string`` | The user to get the followers for. |
+
+#### Variants
+- **TwitchApi**
+```cs
+GetUserFollowers(string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersAsync(string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetUserFollowers(string bearer_token, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersAsync(string bearer_token, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowers(string bearer_token, string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetUserFollowersAsync(string bearer_token, string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
