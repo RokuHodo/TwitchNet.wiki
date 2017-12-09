@@ -19,6 +19,7 @@
 - [Endpoint: /streams/metadata](#endpoint-streamsmetadata)
 - [Endpoint: /users](#endpoint-users)
 - [Endpoint: /users/follows](#endpoint-usersfollows)
+- [Endpoint: /videos](#endpoint-videos)
 
 # API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
@@ -207,7 +208,7 @@ using TwitchNet.Models.Api.Games;
 | Property  | Type             | Description                                                                                                                                                            |
 | --------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ``ids``   | ``List<string>`` | A list of game id's to get information about. Only the first 100 elements will be added.                                                                               |
-| ``names`` | ``List<string>`` | A list of game names to get information about. The game name must be an exact match and can not be used as a query search. Only the first 100 elements will be added. |
+| ``names`` | ``List<string>`` | A list of game names to get information about. The game name must be an exact match and can not be used as a query search. Only the first 100 elements will be added.  |
 
 ### Method: GetGames
 
@@ -704,4 +705,81 @@ GetUserFollowers(string bearer_token, string to_id, ApiRequestSettings api_reque
 GetUserFollowersAsync(string bearer_token, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetUserFollowers(string bearer_token, string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetUserFollowersAsync(string bearer_token, string client_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+## Endpoint: ``/videos``
+```cs
+using TwitchNet.Models.Api.Videos;
+```
+
+- [Query Parameters: VideosQueryParameters](#query-parameters-videosqueryparameters)
+- [Method: GetVideosPage](#method-getvideospage)
+- [Method: GetVideos](#method-getvideos)
+
+### Query Parameters: VideosQueryParameters
+| Property     | Type               | Description                                                                                                                                                      |
+| ------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ``first``    | ``string``         | Maximum number of objects to return. The value is clamped between a min and max value. **Min: 1, Max: 1100, Default: 20.**                                       |
+| ``after``    | ``string``         | The cursor that tells the server where to start fetching the next set of results, in a multi-page response.                                                      |
+| ``before``   | ``string``         | The cursor that tells the server where to start fetching the next set of results, in a multi-page response.                                                      |
+| ``user_id``  | ``string``         | The ID of a user.                                                                                                                                                |
+| ``game_id``  | ``string``         | The ID of a game.                                                                                                                                                |
+| ``id``       | ``List<string>``   | A list of video ID's. Only the first 100 elements will be added.                                                                                                 |
+| ``language`` | ``VideoLanguage?`` | The language of the video. This is the language selected in the Twitch dashboard or in the video information editor, not the language selected at the home page. |
+| ``period``   | ``VideoPeriod?``   | The period when the video was created.                                                                                                                           |
+| ``sort``     | ``VideoSort?``     | The soprt order of the videos.                                                                                                                                   |
+| ``type``     | ``VideoType?``     | The type of the video.                                                                                                                                           |
+
+**Important:** Only one or more video ``id``, one ``user_id``, or one ``game_id`` can be provided with each request. If any video ``id``'s are provided, no other query parameters can be used.
+
+### Method: GetVideosPage
+
+#### Authorization
+None
+
+#### Summary
+Gets a single page of information on one or more videos.
+
+#### Unique Parameters
+None
+
+#### Variants
+- **TwitchApi**
+GetVideosPage(string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideosPageAsync(string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```cs
+```
+
+- **TwitchApiBearer**
+```cs
+GetVideosPage(string bearer_token, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideosPageAsync(string bearer_token, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideosPage(string bearer_token, string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideosPageAsync(string bearer_token, string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: GetVideos
+
+#### Authorization
+None
+
+#### Summary
+Gets a complete list of information on one or more videos.
+
+#### Unique Parameters
+None
+
+#### Variants
+- **TwitchApi**
+```cs
+GetVideos(string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideosAsync(string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+GetVideos(string bearer_token, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideosAsync(string bearer_token, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideos(string bearer_token, string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+GetVideosAsync(string bearer_token, string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
