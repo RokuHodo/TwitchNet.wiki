@@ -509,6 +509,7 @@ using TwitchNet.Models.Api.Users;
 
 - [Query Parameters: FollowsQueryParameters](#query-parameters-followsqueryparameters)
 - [Method: GetUserRelationship](#method-getuserrelationship)
+- [Method: IsUserFollowing](#method-isuserfollowing)
 
 ### Query Parameters: FollowsQueryParameters
 | Property    | Type       | Description                                                                                                                |
@@ -546,4 +547,33 @@ GetUserRelationship(string bearer_token, string from_id, string to_id, ApiReques
 GetUserRelationshipAsync(string bearer_token, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetUserRelationship(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetUserRelationshipAsync(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+### Method: IsUserFollowing
+
+#### Authorization
+None
+
+#### Summary
+Checks to see if a user, ``from_id``, is following another user, ``to_id``.
+
+#### Unique Parameters
+| Parameter   | Type       | Description                                                    |
+| ----------- | ---------- | -------------------------------------------------------------- |
+| ``from_id`` | ``string`` | The user to check whether or not they are following ``to_id``. |
+| ``to_id``   | ``string`` | The user to check if ``from_id`` is following.                 |
+
+#### Variants
+- **TwitchApi**
+```cs
+IsUserFollowing(string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsUserFollowingAsync(string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+- **TwitchApiBearer**
+```cs
+IsUserFollowing(string bearer_token, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsUserFollowingAsync(string bearer_token, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsUserFollowing(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
+IsUserFollowingAsync(string bearer_token, string client_id, string from_id, string to_id, ApiRequestSettings api_request_settings = api_request_settings_default)
 ```
