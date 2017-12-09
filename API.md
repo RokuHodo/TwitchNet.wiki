@@ -844,6 +844,12 @@ TwitchNet.Examples.Api
             Console.ReadKey();
         }
 
+        /// <summary>
+        /// A set of exmaples using mehods for the /games endpoint.
+        /// </summary>
+        /// <param name="client_id">The Client ID to identify the application making the request.</param>
+        /// <param name="bearer_token">The Bearer token used to determine whose description to update and authorize the request.</param>
+        /// <param name="user_id_lookup">A set of user ID's.</param>
         private static void
         Examples_Games(string client_id, string bearer_token, string[] user_id_lookup)
         {
@@ -862,6 +868,12 @@ TwitchNet.Examples.Api
             }
         }
 
+        /// <summary>
+        /// A set of exmaples using mehods for the /streams endpoint.
+        /// </summary>
+        /// <param name="client_id">The Client ID to identify the application making the request.</param>
+        /// <param name="bearer_token">The Bearer token used to determine whose description to update and authorize the request.</param>
+        /// <param name="user_id_lookup">A set of user ID's.</param>
         private static async void
         Examples_Streams(string client_id, string bearer_token, string[] user_id_lookup)
         {
@@ -887,6 +899,13 @@ TwitchNet.Examples.Api
             }
         }
 
+        /// <summary>
+        /// A set of exmaples using mehods for the /users and /users/follows endpoints.
+        /// </summary>
+        /// <param name="client_id">The Client ID to identify the application making the request.</param>
+        /// <param name="bearer_token">The Bearer token used to determine whose description to update and authorize the request.</param>
+        /// <param name="user_id_lookup">A set of user ID's.</param>
+        /// <param name="user_login_lookup">A set of user login names.</param>
         private static async void
         Examples_Users(string client_id, string bearer_token, string[] user_id_lookup, string[] user_login_lookup)
         {
