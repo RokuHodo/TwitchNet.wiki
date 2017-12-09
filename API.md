@@ -787,8 +787,10 @@ GetVideosAsync(string bearer_token, string client_id, VideosQueryParameters quer
 ```
 
 # Examples
+#### Summary
 The following code contains examples on how to use ``TwitchApi`` and ``TwitchApiBearer``. Not every endpoint and method is shown, but a variety of methods are shown to demonstrate different use cases such as bit fields, optional query parameters, asynchronous methods, how to access the returned data, and more.
 
+#### Code
 ```cs
 // standard namespaces
 using System;
