@@ -21,6 +21,8 @@
 - [Endpoint: /users/follows](#endpoint-usersfollows)
 - [Endpoint: /videos](#endpoint-videos)
 
+[Examples](#examples)
+
 # API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the actual Twitch Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented on Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
 
@@ -782,4 +784,128 @@ GetVideos(string bearer_token, VideosQueryParameters query_parameters, ApiReques
 GetVideosAsync(string bearer_token, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetVideos(string bearer_token, string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
 GetVideosAsync(string bearer_token, string client_id, VideosQueryParameters query_parameters, ApiRequestSettings api_request_settings = api_request_settings_default)
+```
+
+# Examples
+The following code contains examples on how to use ``TwitchApi`` and ``TwitchApiBearer``. Not every endpoint and method is shown, but a variety of methods are shown to demonstrate different use cases such as bit fields, optional query parameters, asynchronous methods, how to access the returned data, and more.
+
+```cs
+// standard namespaces
+using System;
+using System.Linq;
+
+// imported .dll's
+using TwitchNet.Api;
+using TwitchNet.Enums.Api.Streams;
+using TwitchNet.Enums.Api.Videos;
+using TwitchNet.Interfaces.Api;
+using TwitchNet.Models.Api;
+using TwitchNet.Models.Api.Streams;
+using TwitchNet.Models.Api.Users;
+using TwitchNet.Models.Api.Videos;
+
+namespace
+TwitchNet.Examples.Api
+{
+    class
+    Program
+    {
+        static void
+        Main(string[] args)
+        {
+            string bearer_token = "<bearer_token here>";
+            string client_id = "<client_id here>";
+
+            string[] user_login_lookup = new string[]
+            {
+                "rokuhodo_",
+                "minusgn",
+                "staiain",
+                "admiralbahroo"
+            };
+
+            string[] user_id_lookup = new string[]
+            {
+                "45947671", // rokuhodo_
+                "51012150", // rokubotto
+                "40972890", // admiralbahroo
+                "89922009", // jents217
+                "38640167", // excessiveprofanity
+                "24761645", // cirno_tv
+                "36093365"  // staiain
+            };
+
+            Examples_Games(client_id, bearer_token, user_id_lookup);
+            Examples_Streams(client_id, bearer_token, user_id_lookup);
+            Examples_Users(client_id, bearer_token, user_id_lookup, user_login_lookup);
+
+            Console.ReadKey();
+        }
+
+        private static void
+        Examples_Games(string client_id, string bearer_token, string[] user_id_lookup)
+        {
+            ApiRequestSettings api_request_settings = new ApiRequestSettings();
+            api_request_settings.input_hanlding = Enums.Api.InputHandling.Ignore;
+
+            VideosQueryParameters query_parameters = new VideosQueryParameters()
+            {
+                user_id = user_id_lookup[4],
+                period = VideoPeriod.Month
+            };
+            IApiResponse<Video> videos = TwitchApiBearer.GetVideos(bearer_token, client_id, query_parameters, api_request_settings);
+            foreach(Video video in videos.result.data)
+            {
+                // work here
+            }
+        }
+
+        private static async void
+        Examples_Streams(string client_id, string bearer_token, string[] user_id_lookup)
+        {
+            IApiResponseValue<bool> is_live = TwitchApiBearer.IsLive(bearer_token, user_id_lookup[3]);
+            if (is_live.result)
+            {
+                // User is live, your work here
+            }
+            else
+            {
+                // User is offline, your work here
+            }
+
+            StreamsQueryParameters query_parameters = new StreamsQueryParameters()
+            {
+                first = 100,
+                language = StreamLanguage.En | StreamLanguage.De | StreamLanguage.Th
+            };
+            IApiResponsePage<Stream> streams = await TwitchApi.GetStreamsPageAsync(client_id, query_parameters);
+            foreach (Stream stream in streams.result.data)
+            {
+                // work here
+            }
+        }
+
+        private static async void
+        Examples_Users(string client_id, string bearer_token, string[] user_id_lookup, string[] user_login_lookup)
+        {
+            IApiResponse<User> user_by_bearer = TwitchApiBearer.GetUser(bearer_token);
+
+            UsersQueryParameters query_parameters = new UsersQueryParameters()
+            {
+                logins = user_login_lookup.ToList()
+            };
+            IApiResponse<User> users = TwitchApiBearer.GetUsers(bearer_token, query_parameters);
+            foreach (User user in users.result.data)
+            {
+                // work here
+            }
+
+            IApiResponse<Follow> user_followers = await TwitchApiBearer.GetUserFollowersAsync(bearer_token, client_id, user_id_lookup[0]);
+            foreach(Follow follow in user_followers.result.data)
+            {
+                Console.WriteLine(follow.from_id + " is following " + follow.to_id);
+            }
+        }
+    }
+}
 ```
