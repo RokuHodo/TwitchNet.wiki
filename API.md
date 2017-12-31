@@ -1049,7 +1049,7 @@ TwitchNet.Examples.Api
         Main(string[] args)
         {
             string bearer_token = "<token here>";
-            string client_id = "client-id here";
+            string client_id = "<client-id here>";
 
             string[] user_login_lookup = new string[]
             {
