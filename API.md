@@ -1048,8 +1048,8 @@ TwitchNet.Examples.Api
         static void
         Main(string[] args)
         {
-            string bearer_token = "jwj9hq3p275cdtps8ecsoele0cttvv";
-            string client_id = "hagcjuo2o73nzmabw0j0jumueas5hbv";
+            string bearer_token = "<token here>";
+            string client_id = "client-id here";
 
             string[] user_login_lookup = new string[]
             {
