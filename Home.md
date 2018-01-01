@@ -6,7 +6,7 @@ TwitchNet is a general use library for all of the development tools offered to t
 | ---------- | ----------- | ----------------------------------------------- |
 | Helix API  | Implemented | All endpoints as of 2017/12/30 are implemented. |
 | IRC        | Not Started | In progress.                                    |
-| PubSub     | Not Started | In the hole.                                    |
+| PubSub     | Not Started | On deck.                                        |
 | WebHooks   | Not Started | TBA                                             |
 | Extensions | Not Started | TBA                                             |
 | Drops      | Not Started | TBA                                             |
