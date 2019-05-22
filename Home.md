@@ -21,7 +21,7 @@ TwitchNet is a general use library for all of the client sided Twitch developmen
 - [Newtonsoft 10.0.3](http://www.newtonsoft.com/json)
 
 # About the Developer
-Hi I'm Roku, also known as [Six](https://discuss.dev.twitch.tv/u/six/activity) over on the Twitch developer [forum](https://discuss.dev.twitch.tv/).  I’m a third party developer who codes as a hobby in my spare time outside of my real job as a structural engineer. I’m largely self taught with only a very small amount learned in a classroom as it was not my focus in school.
+Hi I'm Roku, also known as [Six](https://discuss.dev.twitch.tv/u/six) over on the Twitch developer [forum](https://discuss.dev.twitch.tv/).  I’m a third party developer who codes as a hobby in my spare time outside of my real job as a structural engineer. I’m largely self taught with only a very small amount learned in a classroom as it was not my focus in school.
 
 I originally started my coding venture by modding Call of Duty: World at War, making various mod menus and game modes for both zombies and multiplayer. From there I modded other various Call of Duty's through the years, and actually still mod the series to this day. My most recent project is [Quarantine Chaos](https://github.com/RokuHodo/Black-Ops-III-Mod-Tools-Projects/tree/master/Quarantine%20Chaos) for Call of Duty: Black Ops III. Along side modding games, I also picked up a few languages "real" languages over the years including Java, C++, and C# and have made only small personal projects up until now. TwitchNet is my first project that will be intended for production use and publishing.
 
@@ -31,3 +31,4 @@ I’m also stream on [Twitch](https://www.twitch.tv/rokuhodo_) as well as being 
 If you want to contact me about the library or other business related inquires, you can reach me at the following outlets:
 - Email: RokuHodo@gmail.com
 - [Twitter](https://twitter.com/RokuHodo)
+- [TwitchDev Forum](https://discuss.dev.twitch.tv/u/Six)
