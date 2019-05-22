@@ -29,5 +29,5 @@ I’m also stream on [Twitch](https://www.twitch.tv/rokuhodo_) as well as being 
 
 ## Contact
 If you want to contact me about the library or other business related inquires, you can reach me at the following outlets:
-- [Email](RokuHodo@gmail.com) (RokuHodo@gmail.com)
+- [Email](RokuHodo@gmail.com)
 - [Twitter](https://twitter.com/RokuHodo)
