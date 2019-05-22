@@ -27,3 +27,9 @@ I originally started my coding venture by modding Call of Duty: World at War, ma
 
 I’m also stream on [Twitch](https://www.twitch.tv/rokuhodo_) as well as being a being a developer. I stream semi-frequently, playing a variety of games including one of my favorite genres, rhythm games. I also stream action RPGs, shooters, or really anything I feel like streaming which sometimes even includes streaming development of any coding projects I currently have going on.
 
+## Contact
+If you want to contact me about the library, you can reach me at the following outlets:
+- Email: RokuHodo@gmail.com
+- [Twitter](https://twitter.com/RokuHodo)
+
+
