@@ -134,4 +134,4 @@ TwitchNet.Rest.Helix
 }
 ```
 
-The deserialized Twitch Helix API response is stored in the ``result`` property of the various TwitchNet API [responses](#responses) described below.
+The deserialized Twitch Helix API response is stored in the ``result`` property of the various TwitchNet API responses described below.
