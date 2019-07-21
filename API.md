@@ -67,7 +67,7 @@ Responses from the Twitch Heilix API are deserialized into data model classes th
 **Data<data_type>**
 ```cs
 namespace
-TwitchNet.Models.Api
+TwitchNet.Rest.Helix
 {
     public class
     Data<data_type> : IData<data_type>
@@ -83,7 +83,8 @@ TwitchNet.Models.Api
 
 **DataPage<data_type>**
 ```cs
-namespace TwitchNet.Models.Api
+namespace
+TwitchNet.Rest.Helix
 {
     public class
     DataPage<data_type> : Data<data_type>, IDataPage<data_type>
@@ -101,7 +102,8 @@ If a model's structure does not adhere to the typical Twitch structure described
 
 **FollowsData<data_type>**
 ```cs
-namespace TwitchNet.Models.Api.Users
+namespace
+TwitchNet.Rest.Helix
 {
     public class
     FollowsData<data_type> : Data<data_type>
@@ -119,7 +121,8 @@ namespace TwitchNet.Models.Api.Users
 
 **FollowsDataPage<data_type>**
 ```cs
-namespace TwitchNet.Models.Api.Users
+namespace
+TwitchNet.Rest.Helix
 {
     public class
     FollowsDataPage<data_type> : DataPage<data_type>
