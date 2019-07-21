@@ -3,26 +3,6 @@
 - [Twitch Data Models](#twitch-data-models)
 - [TwitchNet Data Models](#twitchnet-data-models)
 
-[API Responses](#api-responses)
-- [IApiResponse](#iapiresponse)
-- [IApiResponse<data_type>](#iapiresponsedata_type)
-
-[API Request Settings](#api-request-settings)
-- [ApiRequestSettings](#apirequestsettings)
-
-[API Endoints and Methods](#api-endpoints-and-methods)
-- [Endpoint: /clips](#endpoint-clips)   
-- [Endpoint: /entitlements/uploads](#endpoint-entitlementsuploads)   
-- [Endpoint: /games](#endpoint-games)   
-- [Endpoint: /games/top](#endpoint-gamestop)
-- [Endpoint: /streams](#endpoint-streams)   
-- [Endpoint: /streams/metadata](#endpoint-streamsmetadata)
-- [Endpoint: /users](#endpoint-users)
-- [Endpoint: /users/follows](#endpoint-usersfollows)
-- [Endpoint: /videos](#endpoint-videos)
-
-[Examples](#examples)
-
 # API Data Models
 The data model classes in TwitchNet were designed to be the same as the actual [data models](https://dev.twitch.tv/docs/api#data-models) found in the Helix API [reference](https://dev.twitch.tv/docs/api/reference). Keeping data structures the same was done to be able to draw a direct comparison between what is found in the library and what is documented by Twitch. This makes cross referencing with the Twitch API very easy and gives the user a good idea of what can be found and accessed within the library.
 
