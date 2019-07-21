@@ -55,10 +55,6 @@ A Multi-page response from the Twitch API also follows the same data model struc
 Each single page response will always contain the ``data[{}]`` member and every multi-page response will always contain the ``data[{}]`` and ``pagination`` members. However, this is only a minimum and responses can include more members.
 
 ### TwitchNet Data Models
-```cs
-using TwitchNet.Models.Api;
-```
-
 Responses from the Twitch Heilix API are deserialized into data model classes that match the exact format as the HTTP response. Single-page and multi-page responses are deserialzed into the generic model classes ``Data<data_type>`` and ``DataPage<data_type>``, respectively. The generic type, ``data_type``, is a data model class whose structure mimics the data found within the ``data: [{}]`` JSON list.
 
 
