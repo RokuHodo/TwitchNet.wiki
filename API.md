@@ -14,14 +14,14 @@ The Helix API data model structure simplifies all responses into a single layer,
   "data": 
   [
     {
-      "id": "45947671",
-      "login": "rokuhodo_",
-      "display_name": "RokuHodo_",
+      "id": "########",
+      "login": "username",
+      "display_name": "displayname",
       "type": "",
       "broadcaster_type": "",
       "description": "test with just Bearer",
-      "profile_image_url": "https://static-cdn.jtvnw.net/jtv_user_pictures/cd671d625b108a75-profile_image-300x300.jpeg",
-      "offline_image_url": "https://static-cdn.jtvnw.net/jtv_user_pictures/8ea4967da99d3ffd-channel_offline_image-1920x1080.jpeg",
+      "profile_image_url": "image_url",
+      "offline_image_url": "image_url",
       "view_count": 5028
     }
   ]
@@ -35,8 +35,8 @@ A Multi-page response from the Twitch API also follows the same data model struc
   "data": 
   [
     {
-      "from_id": "58352762",
-      "to_id": "45947671",
+      "from_id": "########",
+      "to_id": "########",
       "followed_at": "2017-10-08T23:14:52-04:00"
     },
     {
